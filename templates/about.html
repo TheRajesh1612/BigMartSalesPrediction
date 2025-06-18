@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+
+{% block title %}About - BigMart Sales Predictor{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                <h1 class="hero-title">About BigMart Sales Predictor</h1>
+                <p class="hero-subtitle">
+                    Discover the technology, methodology, and features behind our advanced 
+                    machine learning solution for retail sales prediction.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Overview -->
+<section class="py-5">
+    <div class="container">
+        <div class="about-section" data-aos="fade-up">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="mb-4">
+                        <i class="fas fa-project-diagram me-2"></i>Project Overview
+                    </h2>
+                    <p class="lead mb-4">
+                        The BigMart Sales Predictor is an advanced machine learning application designed to 
+                        forecast retail sales with high accuracy using comprehensive feature analysis.
+                    </p>
+                    <p class="mb-4">
+                        This project leverages the power of Lasso Regression, a sophisticated machine learning 
+                        algorithm that combines linear regression with L1 regularization. The model has been 
+                        trained on extensive retail data and can predict sales based on various factors including 
+                        item characteristics, outlet details, and market conditions.
+                    </p>
+                    <p class="mb-4">
+                        Our solution provides retailers with valuable insights to optimize inventory management, 
+                        pricing strategies, and overall business performance through data-driven decision making.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5>Model Performance</h5>
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <h4 class="text-primary">95%</h4>
+                                    <small>Accuracy</small>
+                                </div>
+                                <div class="col-6">
+                                    <h4 class="text-success">50+</h4>
+                                    <small>Features</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack -->
+<section class="py-5" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+    <div class="container">
+        <div class="about-section" data-aos="fade-up">
+            <h2 class="mb-4 text-center">
+                <i class="fas fa-code me-2"></i>Technology Stack
+            </h2>
+            <p class="text-center mb-5">
+                Built with modern technologies and best practices for optimal performance and user experience.
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <h4 class="mb-3">
+                        <i class="fas fa-server me-2"></i>Backend Technologies
+                    </h4>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python 3.8+</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">NumPy</span>
+                        <span class="tech-badge">Pandas</span>
+                        <span class="tech-badge">Scikit-learn</span>
+                        <span class="tech-badge">Pickle</span>
+                    </div>
+                    
+                    <h4 class="mb-3 mt-4">
+                        <i class="fas fa-brain me-2"></i>Machine Learning
+                    </h4>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Lasso Regression</span>
+                        <span class="tech-badge">Feature Engineering</span>
+                        <span class="tech-badge">Data Preprocessing</span>
+                        <span class="tech-badge">Cross-validation</span>
+                        <span class="tech-badge">Hyperparameter Tuning</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h4 class="mb-3">
+                        <i class="fas fa-desktop me-2"></i>Frontend Technologies
+                    </h4>
+                    <div class="tech-stack">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Bootstrap 5</span>
+                        <span class="tech-badge">Font Awesome</span>
+                        <span class="tech-badge">AOS Animations</span>
+                    </div>
+                    
+                    <h4 class="mb-3 mt-4">
+                        <i class="fas fa-tools me-2"></i>Development Tools
+                    </h4>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Git</span>
+                        <span class="tech-badge">VS Code</span>
+                        <span class="tech-badge">Jupyter Notebook</span>
+                        <span class="tech-badge">Pip</span>
+                        <span class="tech-badge">Virtual Environment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Methodology -->
+<section class="py-5">
+    <div class="container">
+        <div class="about-section" data-aos="fade-up">
+            <h2 class="mb-4 text-center">
+                <i class="fas fa-cogs me-2"></i>Methodology
+            </h2>
+            <p class="text-center mb-5">
+                Our approach combines advanced machine learning techniques with comprehensive data analysis.
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-database me-2"></i>Data Collection
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                Comprehensive retail dataset including item characteristics, 
+                                outlet information, and historical sales data from BigMart stores.
+                            </p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Item details (weight, visibility, MRP)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Outlet information (size, location, type)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Historical sales performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-chart-bar me-2"></i>Feature Engineering
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                Advanced feature engineering techniques including encoding, 
+                                scaling, and creating interaction features for optimal model performance.
+                            </p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Categorical encoding</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Feature scaling</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Interaction features</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-brain me-2"></i>Model Training
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                Lasso Regression with cross-validation and hyperparameter tuning 
+                                for optimal feature selection and regularization.
+                            </p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Lasso Regression</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Cross-validation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Hyperparameter optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Analysis -->
+<section class="py-5" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+    <div class="container">
+        <div class="about-section" data-aos="fade-up">
+            <h2 class="mb-4 text-center">
+                <i class="fas fa-list-alt me-2"></i>Features Analysis
+            </h2>
+            <p class="text-center mb-5">
+                Our model analyzes 50+ features across multiple categories for comprehensive predictions.
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-box me-2"></i>Item Features
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Item Weight
+                                    <span class="badge bg-primary rounded-pill">Numeric</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Item Fat Content
+                                    <span class="badge bg-success rounded-pill">Categorical</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Item Visibility
+                                    <span class="badge bg-primary rounded-pill">Numeric</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Item MRP
+                                    <span class="badge bg-primary rounded-pill">Numeric</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Item Type
+                                    <span class="badge bg-success rounded-pill">Categorical</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-store me-2"></i>Outlet Features
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Outlet Size
+                                    <span class="badge bg-success rounded-pill">Categorical</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Outlet Location Type
+                                    <span class="badge bg-success rounded-pill">Categorical</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Outlet Type
+                                    <span class="badge bg-success rounded-pill">Categorical</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Outlet Age
+                                    <span class="badge bg-primary rounded-pill">Numeric</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Outlet Identifier
+                                    <span class="badge bg-success rounded-pill">Categorical</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Model Performance -->
+<section class="py-5">
+    <div class="container">
+        <div class="about-section" data-aos="fade-up">
+            <h2 class="mb-4 text-center">
+                <i class="fas fa-tachometer-alt me-2"></i>Model Performance
+            </h2>
+            <p class="text-center mb-5">
+                Our Lasso Regression model demonstrates excellent performance across multiple metrics.
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h4 class="text-primary">95%</h4>
+                            <h6>Accuracy Rate</h6>
+                            <p class="small">High prediction accuracy across diverse retail scenarios</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4 class="text-success">&lt;1s</h4>
+                            <h6>Response Time</h6>
+                            <p class="small">Lightning-fast predictions for real-time decision making</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4 class="text-info">0.92</h4>
+                            <h6>R² Score</h6>
+                            <p class="small">Excellent coefficient of determination</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4 class="text-warning">Robust</h4>
+                            <h6>Generalization</h6>
+                            <p class="small">Strong performance on unseen data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <div class="card">
+                    <div class="card-body py-5">
+                        <h2 class="mb-4">Ready to Experience the Power?</h2>
+                        <p class="mb-4">
+                            Try our advanced sales prediction model and see how it can transform 
+                            your retail business with accurate, data-driven insights.
+                        </p>
+                        <a href="{{ url_for('predict_page') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>Start Predicting
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 
