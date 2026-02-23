@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block title %}Batch Predict — BigMart{% endblock %}
+
+{% block content %}
+
+<!-- ─── Page Header ─────────────────────────────────────────── -->
+<div style="background:var(--surface); border-bottom:1px solid var(--border); padding:28px 0;">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3">
+            <div class="feature-icon-box icon-purple" style="width:48px;height:48px;font-size:1.2rem;flex-shrink:0">
+                <i class="fas fa-table"></i>
+            </div>
+            <div>
+                <h2 style="margin:0;font-size:1.5rem;color:var(--text)">Batch Prediction</h2>
+                <p style="margin:0;font-size:0.85rem;color:var(--text-muted)">Upload a CSV · predict every row ·
+                    download results</p>
+            </div>
+            <div class="ms-auto d-none d-md-flex gap-2">
+                <span class="tag tag-purple">CSV Upload</span>
+                <span class="tag tag-cyan">Bulk Inference</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- ═══ Upload Panel ═══ -->
+        <div class="col-lg-7" data-aos="fade-right">
+            <div class="form-card">
+                <div class="form-card-header">
+                    <div class="form-card-header-icon icon-purple">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div>
+                        <h4>Upload CSV File</h4>
+                        <p>Drag and drop or click to browse</p>
+                    </div>
+                </div>
+                <div class="form-card-body">
+
+                    <div class="drop-zone" id="dropZone">
+                        <input type="file" accept=".csv" id="batchFileInput">
+                        <span class="drop-zone-icon"><i class="fas fa-file-csv"></i></span>
+                        <h5>Drop CSV here</h5>
+                        <p>or click to browse from your computer</p>
+                    </div>
+
+                    <!-- File Selected Info -->
+                    <div class="file-info" id="fileSelectedInfo">
+                        <i class="fas fa-file-csv" style="color:var(--green);font-size:1.3rem;flex-shrink:0"></i>
+                        <div>
+                            <div class="file-name" id="selectedFileName">file.csv</div>
+                            <div class="file-size" id="selectedFileSize"></div>
+                        </div>
+                        <div class="ms-auto">
+                            <span class="tag tag-cyan">Ready</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="neo-progress" id="batchProgress">
+                        <div class="neo-progress-bar" id="batchProgressBar"></div>
+                    </div>
+
+                    <div class="d-flex gap-3 mt-4">
+                        <button id="uploadBtn" class="btn-neo btn-neo-purple btn-neo-lg" disabled>
+                            <i class="fas fa-rocket"></i>Run Predictions
+                        </button>
+                        <button class="btn-neo btn-neo-ghost" onclick="downloadTemplate()">
+                            <i class="fas fa-download"></i>Sample Template
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ Instructions Panel ═══ -->
+        <div class="col-lg-5" data-aos="fade-left">
+            <div class="form-card h-100">
+                <div class="form-card-header">
+                    <div class="form-card-header-icon icon-cyan">
+                        <i class="fas fa-circle-info"></i>
+                    </div>
+                    <div>
+                        <h4>CSV Format Guide</h4>
+                        <p>One row per item prediction</p>
+                    </div>
+                </div>
+                <div class="form-card-body">
+                    <div class="form-section-label mb-3">Required Columns</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;font-size:0.8rem">
+                        {% set cols = [
+                        ('item_weight', 'numeric g'),
+                        ('item_fat_content', '0=Low Fat, 1=Regular'),
+                        ('item_visibility', '0.0 – 1.0'),
+                        ('item_mrp', 'numeric ₹'),
+                        ('outlet_size', '1=Sm, 2=Med, 3=High'),
+                        ('outlet_location_type', '0/1/2 Tier'),
+                        ('outlet_type', '0=Grocery, 1=Super'),
+                        ('outlet_age', '0 – 50 years'),
+                        ('item_type_dairy … (15 cols)', '0 or 1, one hot'),
+                        ('item_identifier_fd / nc', '0 or 1'),
+                        ('outlet_identifier_out013 … (9)', '0 or 1')
+                        ] %}
+                        {% for col, hint in cols %}
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <span class="col-spec">{{ col }}</span>
+                            <span style="color:var(--text-muted)">{{ hint }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div
+                        style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:20px">
+                        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;font-weight:600">
+                            <i class="fas fa-lightbulb" style="color:var(--cyan);margin-right:6px"></i>
+                            Example row:
+                        </div>
+                        <code style="font-size:0.72rem;color:var(--cyan);word-break:break-all">
+                            9.3, 0, 0.016, 249.81, 2, 1, 1, 14, …
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Results ═══ -->
+    <div class="results-wrap" id="batchResultWrapper">
+
+        <!-- Summary Stats -->
+        <div class="row g-3 mb-4">
+            <div class="col-4">
+                <div class="batch-stat">
+                    <div class="batch-stat-val" id="batchCount">0</div>
+                    <div class="batch-stat-lbl">Rows Predicted</div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="batch-stat">
+                    <div class="batch-stat-val" id="batchAvg">₹0</div>
+                    <div class="batch-stat-lbl">Average Sales</div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="batch-stat">
+                    <div class="batch-stat-val" id="batchMax">₹0</div>
+                    <div class="batch-stat-lbl">Highest Result</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Header -->
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 style="margin:0;color:var(--text)">
+                <i class="fas fa-table me-2" style="color:var(--cyan)"></i>
+                Prediction Results
+            </h5>
+            <button id="downloadBtn" class="btn-neo btn-neo-primary btn-neo-sm">
+                <i class="fas fa-download"></i>Download CSV
+            </button>
+        </div>
+
+        <!-- Results Table -->
+        <div class="table-wrapper">
+            <div id="batchTableWrapper"></div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function downloadTemplate() {
+        const header = [
+            'item_weight', 'item_fat_content', 'item_visibility', 'item_mrp',
+            'outlet_size', 'outlet_location_type', 'outlet_type', 'outlet_age',
+            'item_type_breads', 'item_type_breakfast', 'item_type_canned', 'item_type_dairy',
+            'item_type_frozen_foods', 'item_type_fruits_vegetables', 'item_type_hard_drinks',
+            'item_type_health_hygiene', 'item_type_household', 'item_type_meat', 'item_type_others',
+            'item_type_seafood', 'item_type_snack_foods', 'item_type_soft_drinks', 'item_type_starchy_foods',
+            'item_identifier_fd', 'item_identifier_nc',
+            'outlet_identifier_out013', 'outlet_identifier_out017', 'outlet_identifier_out018',
+            'outlet_identifier_out019', 'outlet_identifier_out027', 'outlet_identifier_out035',
+            'outlet_identifier_out045', 'outlet_identifier_out046', 'outlet_identifier_out049'
+        ].join(',');
+        const row1 = '9.3,0,0.016,249.81,2,1,1,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0';
+        const row2 = '5.92,1,0.052,63.65,1,0,0,20,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1';
+        const blob = new Blob([header + '\n' + row1 + '\n' + row2], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = Object.assign(document.createElement('a'), { href: url, download: 'bigmart_template.csv' });
+        a.click(); URL.revokeObjectURL(url);
+    }
+</script>
+{% endblock %}

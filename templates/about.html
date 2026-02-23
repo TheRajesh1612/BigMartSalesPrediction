@@ -4,13 +4,13 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero-section">
+<section class="hero">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+            <div class="row col-lg-8 mx-auto text-center align-items-center justify-content-center" data-aos="fade-up">
                 <h1 class="hero-title">About BigMart Sales Predictor</h1>
                 <p class="hero-subtitle">
-                    Discover the technology, methodology, and features behind our advanced 
+                    Discover the technology, methodology, and features behind our advanced
                     machine learning solution for retail sales prediction.
                 </p>
             </div>
@@ -28,17 +28,17 @@
                         <i class="fas fa-project-diagram me-2"></i>Project Overview
                     </h2>
                     <p class="lead mb-4">
-                        The BigMart Sales Predictor is an advanced machine learning application designed to 
+                        The BigMart Sales Predictor is an advanced machine learning application designed to
                         forecast retail sales with high accuracy using comprehensive feature analysis.
                     </p>
                     <p class="mb-4">
-                        This project leverages the power of Lasso Regression, a sophisticated machine learning 
-                        algorithm that combines linear regression with L1 regularization. The model has been 
-                        trained on extensive retail data and can predict sales based on various factors including 
+                        This project leverages the power of XGB Regressor model, a sophisticated machine learning
+                        algorithm that combines linear regression with L1 regularization. The model has been
+                        trained on extensive retail data and can predict sales based on various factors including
                         item characteristics, outlet details, and market conditions.
                     </p>
                     <p class="mb-4">
-                        Our solution provides retailers with valuable insights to optimize inventory management, 
+                        Our solution provides retailers with valuable insights to optimize inventory management,
                         pricing strategies, and overall business performance through data-driven decision making.
                     </p>
                 </div>
@@ -77,7 +77,7 @@
             <p class="text-center mb-5">
                 Built with modern technologies and best practices for optimal performance and user experience.
             </p>
-            
+
             <div class="row g-4">
                 <div class="col-lg-6">
                     <h4 class="mb-3">
@@ -91,19 +91,19 @@
                         <span class="tech-badge">Scikit-learn</span>
                         <span class="tech-badge">Pickle</span>
                     </div>
-                    
+
                     <h4 class="mb-3 mt-4">
                         <i class="fas fa-brain me-2"></i>Machine Learning
                     </h4>
                     <div class="tech-stack">
-                        <span class="tech-badge">Lasso Regression</span>
+                        <span class="tech-badge">XGB Regressor</span>
                         <span class="tech-badge">Feature Engineering</span>
                         <span class="tech-badge">Data Preprocessing</span>
                         <span class="tech-badge">Cross-validation</span>
                         <span class="tech-badge">Hyperparameter Tuning</span>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-6">
                     <h4 class="mb-3">
                         <i class="fas fa-desktop me-2"></i>Frontend Technologies
@@ -116,7 +116,7 @@
                         <span class="tech-badge">Font Awesome</span>
                         <span class="tech-badge">AOS Animations</span>
                     </div>
-                    
+
                     <h4 class="mb-3 mt-4">
                         <i class="fas fa-tools me-2"></i>Development Tools
                     </h4>
@@ -143,7 +143,7 @@
             <p class="text-center mb-5">
                 Our approach combines advanced machine learning techniques with comprehensive data analysis.
             </p>
-            
+
             <div class="row g-4">
                 <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="card h-100">
@@ -154,18 +154,20 @@
                         </div>
                         <div class="card-body">
                             <p>
-                                Comprehensive retail dataset including item characteristics, 
+                                Comprehensive retail dataset including item characteristics,
                                 outlet information, and historical sales data from BigMart stores.
                             </p>
                             <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i>Item details (weight, visibility, MRP)</li>
-                                <li><i class="fas fa-check text-success me-2"></i>Outlet information (size, location, type)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Item details (weight, visibility, MRP)
+                                </li>
+                                <li><i class="fas fa-check text-success me-2"></i>Outlet information (size, location,
+                                    type)</li>
                                 <li><i class="fas fa-check text-success me-2"></i>Historical sales performance</li>
                             </ul>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="card h-100">
                         <div class="card-header">
@@ -175,7 +177,7 @@
                         </div>
                         <div class="card-body">
                             <p>
-                                Advanced feature engineering techniques including encoding, 
+                                Advanced feature engineering techniques including encoding,
                                 scaling, and creating interaction features for optimal model performance.
                             </p>
                             <ul class="list-unstyled">
@@ -186,7 +188,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
                     <div class="card h-100">
                         <div class="card-header">
@@ -196,11 +198,11 @@
                         </div>
                         <div class="card-body">
                             <p>
-                                Lasso Regression with cross-validation and hyperparameter tuning 
+                                XGB Regressor with cross-validation and hyperparameter tuning
                                 for optimal feature selection and regularization.
                             </p>
                             <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i>Lasso Regression</li>
+                                <li><i class="fas fa-check text-success me-2"></i>XGB Regressor</li>
                                 <li><i class="fas fa-check text-success me-2"></i>Cross-validation</li>
                                 <li><i class="fas fa-check text-success me-2"></i>Hyperparameter optimization</li>
                             </ul>
@@ -222,7 +224,7 @@
             <p class="text-center mb-5">
                 Our model analyzes 50+ features across multiple categories for comprehensive predictions.
             </p>
-            
+
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="card">
@@ -257,7 +259,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-6">
                     <div class="card">
                         <div class="card-header">
@@ -304,9 +306,9 @@
                 <i class="fas fa-tachometer-alt me-2"></i>Model Performance
             </h2>
             <p class="text-center mb-5">
-                Our Lasso Regression model demonstrates excellent performance across multiple metrics.
+                Our XGB Regressor model demonstrates excellent performance across multiple metrics.
             </p>
-            
+
             <div class="row g-4">
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
                     <div class="card text-center">
@@ -320,7 +322,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
                     <div class="card text-center">
                         <div class="card-body">
@@ -333,7 +335,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
                     <div class="card text-center">
                         <div class="card-body">
@@ -346,7 +348,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
                     <div class="card text-center">
                         <div class="card-body">
@@ -373,7 +375,7 @@
                     <div class="card-body py-5">
                         <h2 class="mb-4">Ready to Experience the Power?</h2>
                         <p class="mb-4">
-                            Try our advanced sales prediction model and see how it can transform 
+                            Try our advanced sales prediction model and see how it can transform
                             your retail business with accurate, data-driven insights.
                         </p>
                         <a href="{{ url_for('predict_page') }}" class="btn btn-primary btn-lg">
@@ -385,4 +387,4 @@
         </div>
     </div>
 </section>
-{% endblock %} 
+{% endblock %}

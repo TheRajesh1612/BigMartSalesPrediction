@@ -1,389 +1,279 @@
 {% extends "base.html" %}
-
-{% block title %}Predict Sales - BigMart Sales Predictor{% endblock %}
+{% block title %}Predict Sales — BigMart{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section">
+
+<!-- ─── Page Header ─────────────────────────────────────────── -->
+<div style="background:var(--surface); border-bottom:1px solid var(--border); padding:28px 0;">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
-                <h1 class="hero-title">Sales Prediction</h1>
-                <p class="hero-subtitle">
-                    Enter item and outlet details to get accurate sales predictions using our advanced Lasso Regression model.
-                </p>
+        <div class="d-flex align-items-center gap-3">
+            <div class="feature-icon-box icon-cyan" style="width:48px;height:48px;font-size:1.2rem;flex-shrink:0">
+                <i class="fas fa-calculator"></i>
+            </div>
+            <div>
+                <h2 style="margin:0;font-size:1.5rem;color:var(--text)">Sales Prediction</h2>
+                <p style="margin:0;font-size:0.85rem;color:var(--text-muted)">Enter item + outlet attributes · XGBoost
+                    inference · sub-second results</p>
+            </div>
+            <div class="ms-auto d-none d-md-flex gap-2">
+                <span class="tag tag-cyan">XGBoost</span>
+                <span class="tag tag-purple">34 Features</span>
             </div>
         </div>
     </div>
-</section>
+</div>
 
-<!-- Prediction Form Section -->
-<section class="py-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-                <div class="card" data-aos="fade-up">
-                    <div class="card-header">
-                        <h3 class="mb-0">
-                            <i class="fas fa-calculator me-2"></i>Sales Prediction Form
-                        </h3>
-                        <p class="mb-0 mt-2">Fill in the details below to get your sales prediction</p>
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- ══ LEFT: Prediction Form ══ -->
+        <div class="col-lg-8">
+            <div class="form-card" data-aos="fade-right">
+                <div class="form-card-header">
+                    <div class="form-card-header-icon icon-cyan">
+                        <i class="fas fa-sliders"></i>
                     </div>
-                    <div class="card-body">
-                        <form id="predictionForm">
-                            <!-- Basic Item Information -->
-                            <div class="row mb-4">
-                                <div class="col-12">
-                                    <h5 class="text-primary mb-3">
-                                        <i class="fas fa-box me-2"></i>Item Information
-                                    </h5>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="item_weight" class="form-label">Item Weight (grams)</label>
-                                    <input type="number" class="form-control" id="item_weight" name="item_weight" 
-                                           step="0.01" min="0" required placeholder="Enter item weight">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="item_visibility" class="form-label">Item Visibility (0-1)</label>
-                                    <input type="number" class="form-control" id="item_visibility" name="item_visibility" 
-                                           step="0.01" min="0" max="1" required placeholder="Enter visibility (0-1)">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="item_mrp" class="form-label">Item MRP (₹)</label>
-                                    <input type="number" class="form-control" id="item_mrp" name="item_mrp" 
-                                           step="0.01" min="0" required placeholder="Enter MRP">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="item_fat_content" class="form-label">Item Fat Content</label>
-                                    <select class="form-select" id="item_fat_content" name="item_fat_content" required>
-                                        <option value="">Select fat content</option>
-                                        <option value="0">Low Fat</option>
-                                        <option value="1">Regular</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <!-- Outlet Information -->
-                            <div class="row mb-4">
-                                <div class="col-12">
-                                    <h5 class="text-primary mb-3">
-                                        <i class="fas fa-store me-2"></i>Outlet Information
-                                    </h5>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="outlet_size" class="form-label">Outlet Size</label>
-                                    <select class="form-select" id="outlet_size" name="outlet_size" required>
-                                        <option value="">Select outlet size</option>
-                                        <option value="1">Small</option>
-                                        <option value="2">Medium</option>
-                                        <option value="3">High</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="outlet_location_type" class="form-label">Outlet Location Type</label>
-                                    <select class="form-select" id="outlet_location_type" name="outlet_location_type" required>
-                                        <option value="">Select location type</option>
-                                        <option value="0">Tier 1</option>
-                                        <option value="1">Tier 2</option>
-                                        <option value="2">Tier 3</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="outlet_type" class="form-label">Outlet Type</label>
-                                    <select class="form-select" id="outlet_type" name="outlet_type" required>
-                                        <option value="">Select outlet type</option>
-                                        <option value="0">Grocery Store</option>
-                                        <option value="1">Supermarket</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="outlet_age" class="form-label">Outlet Age (years)</label>
-                                    <input type="number" class="form-control" id="outlet_age" name="outlet_age" 
-                                           min="0" max="50" required placeholder="Enter outlet age">
-                                </div>
-                            </div>
-
-                            <!-- Item Type Selection -->
-                            <div class="row mb-4">
-                                <div class="col-12">
-                                    <h5 class="text-primary mb-3">
-                                        <i class="fas fa-tags me-2"></i>Item Type (Select one)
-                                    </h5>
-                                    <div class="row">
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_breads" name="item_type_breads">
-                                                <label class="form-check-label" for="item_type_breads">Breads</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_breakfast" name="item_type_breakfast">
-                                                <label class="form-check-label" for="item_type_breakfast">Breakfast</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_canned" name="item_type_canned">
-                                                <label class="form-check-label" for="item_type_canned">Canned</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_dairy" name="item_type_dairy">
-                                                <label class="form-check-label" for="item_type_dairy">Dairy</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_frozen_foods" name="item_type_frozen_foods">
-                                                <label class="form-check-label" for="item_type_frozen_foods">Frozen Foods</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_fruits_vegetables" name="item_type_fruits_vegetables">
-                                                <label class="form-check-label" for="item_type_fruits_vegetables">Fruits & Vegetables</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_hard_drinks" name="item_type_hard_drinks">
-                                                <label class="form-check-label" for="item_type_hard_drinks">Hard Drinks</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_health_hygiene" name="item_type_health_hygiene">
-                                                <label class="form-check-label" for="item_type_health_hygiene">Health & Hygiene</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_household" name="item_type_household">
-                                                <label class="form-check-label" for="item_type_household">Household</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_meat" name="item_type_meat">
-                                                <label class="form-check-label" for="item_type_meat">Meat</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_others" name="item_type_others">
-                                                <label class="form-check-label" for="item_type_others">Others</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_seafood" name="item_type_seafood">
-                                                <label class="form-check-label" for="item_type_seafood">Seafood</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_snack_foods" name="item_type_snack_foods">
-                                                <label class="form-check-label" for="item_type_snack_foods">Snack Foods</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_soft_drinks" name="item_type_soft_drinks">
-                                                <label class="form-check-label" for="item_type_soft_drinks">Soft Drinks</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_type_starchy_foods" name="item_type_starchy_foods">
-                                                <label class="form-check-label" for="item_type_starchy_foods">Starchy Foods</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Item Identifier Categories -->
-                            <div class="row mb-4">
-                                <div class="col-12">
-                                    <h5 class="text-primary mb-3">
-                                        <i class="fas fa-barcode me-2"></i>Item Identifier Categories (Select one)
-                                    </h5>
-                                    <div class="row">
-                                        <div class="col-md-6 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_identifier_fd" name="item_identifier_fd">
-                                                <label class="form-check-label" for="item_identifier_fd">FD (Food)</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="item_identifier_nc" name="item_identifier_nc">
-                                                <label class="form-check-label" for="item_identifier_nc">NC (Non-Consumable)</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Outlet Identifiers -->
-                            <div class="row mb-4">
-                                <div class="col-12">
-                                    <h5 class="text-primary mb-3">
-                                        <i class="fas fa-store-alt me-2"></i>Outlet Identifier (Select one)
-                                    </h5>
-                                    <div class="row">
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out013" name="outlet_identifier_out013">
-                                                <label class="form-check-label" for="outlet_identifier_out013">OUT013</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out017" name="outlet_identifier_out017">
-                                                <label class="form-check-label" for="outlet_identifier_out017">OUT017</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out018" name="outlet_identifier_out018">
-                                                <label class="form-check-label" for="outlet_identifier_out018">OUT018</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out019" name="outlet_identifier_out019">
-                                                <label class="form-check-label" for="outlet_identifier_out019">OUT019</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out027" name="outlet_identifier_out027">
-                                                <label class="form-check-label" for="outlet_identifier_out027">OUT027</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out035" name="outlet_identifier_out035">
-                                                <label class="form-check-label" for="outlet_identifier_out035">OUT035</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out045" name="outlet_identifier_out045">
-                                                <label class="form-check-label" for="outlet_identifier_out045">OUT045</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out046" name="outlet_identifier_out046">
-                                                <label class="form-check-label" for="outlet_identifier_out046">OUT046</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="outlet_identifier_out049" name="outlet_identifier_out049">
-                                                <label class="form-check-label" for="outlet_identifier_out049">OUT049</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Submit Button -->
-                            <div class="text-center">
-                                <button type="submit" class="btn btn-primary btn-lg">
-                                    <i class="fas fa-magic me-2"></i>Predict Sales
-                                </button>
-                            </div>
-                        </form>
+                    <div>
+                        <h4>Enter Prediction Parameters</h4>
+                        <p>Fields marked <span style="color:var(--pink)">★</span> are required</p>
                     </div>
+                </div>
+                <div class="form-card-body">
+                    <form id="predictionForm" novalidate>
+
+                        <!-- Item Info -->
+                        <div class="form-section-label mb-3">
+                            <i class="fas fa-box me-2"></i>Item Information
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Item Weight (g) <span
+                                        style="color:var(--pink)">★</span></label>
+                                <input type="number" class="form-control" id="item_weight" step="0.01" min="0.01"
+                                    max="999" placeholder="e.g. 9.30">
+                                <div class="invalid-feedback"></div>
+                                <div class="form-text">Gross weight · 0.01 – 999</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Item Visibility (0–1) <span
+                                        style="color:var(--pink)">★</span></label>
+                                <input type="number" class="form-control" id="item_visibility" step="0.001" min="0"
+                                    max="1" placeholder="e.g. 0.016">
+                                <div class="invalid-feedback"></div>
+                                <div class="form-text">Fraction of display area · 0.02–0.30 is typical</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Item MRP (₹) <span style="color:var(--pink)">★</span></label>
+                                <input type="number" class="form-control" id="item_mrp" step="0.01" min="0.01"
+                                    placeholder="e.g. 249.81">
+                                <div class="invalid-feedback"></div>
+                                <div class="form-text">Maximum Retail Price</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Fat Content <span style="color:var(--pink)">★</span></label>
+                                <select class="form-select" id="item_fat_content">
+                                    <option value="">Select…</option>
+                                    <option value="0">Low Fat</option>
+                                    <option value="1">Regular</option>
+                                </select>
+                                <div class="invalid-feedback">Required</div>
+                            </div>
+                        </div>
+
+                        <!-- Outlet Info -->
+                        <div class="form-section-label mb-3">
+                            <i class="fas fa-store me-2"></i>Outlet Information
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Outlet Size <span style="color:var(--pink)">★</span></label>
+                                <select class="form-select" id="outlet_size">
+                                    <option value="">Select…</option>
+                                    <option value="1">Small</option>
+                                    <option value="2">Medium</option>
+                                    <option value="3">High (Large)</option>
+                                </select>
+                                <div class="invalid-feedback">Required</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Location Tier <span style="color:var(--pink)">★</span></label>
+                                <select class="form-select" id="outlet_location_type">
+                                    <option value="">Select…</option>
+                                    <option value="0">Tier 1 — Metro City</option>
+                                    <option value="1">Tier 2 — Medium City</option>
+                                    <option value="2">Tier 3 — Small Town</option>
+                                </select>
+                                <div class="invalid-feedback">Required</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Outlet Type <span style="color:var(--pink)">★</span></label>
+                                <select class="form-select" id="outlet_type">
+                                    <option value="">Select…</option>
+                                    <option value="0">Grocery Store</option>
+                                    <option value="1">Supermarket</option>
+                                </select>
+                                <div class="invalid-feedback">Required</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Outlet Age (yrs) <span
+                                        style="color:var(--pink)">★</span></label>
+                                <input type="number" class="form-control" id="outlet_age" min="0" max="50"
+                                    placeholder="e.g. 14">
+                                <div class="invalid-feedback"></div>
+                                <div class="form-text">0 – 50 years</div>
+                            </div>
+                        </div>
+
+                        <!-- Item Type Pill Grid -->
+                        <div class="form-section-label mb-3">
+                            <i class="fas fa-tags me-2"></i>Item Type
+                            <span
+                                style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;letter-spacing:0;text-transform:none;font-weight:400">—
+                                pick one</span>
+                        </div>
+                        <div class="pill-group mb-4" id="item-type-group">
+                            {% set item_types = [
+                            ('item_type_breads','🍞 Breads'),
+                            ('item_type_breakfast','🥣 Breakfast'),
+                            ('item_type_canned','🥫 Canned'),
+                            ('item_type_dairy','🥛 Dairy'),
+                            ('item_type_frozen_foods','🧊 Frozen Foods'),
+                            ('item_type_fruits_vegetables','🥦 Fruits & Veg'),
+                            ('item_type_hard_drinks','🍺 Hard Drinks'),
+                            ('item_type_health_hygiene','🧴 Health & Hygiene'),
+                            ('item_type_household','🏠 Household'),
+                            ('item_type_meat','🥩 Meat'),
+                            ('item_type_others','📦 Others'),
+                            ('item_type_seafood','🦐 Seafood'),
+                            ('item_type_snack_foods','🍿 Snack Foods'),
+                            ('item_type_soft_drinks','🥤 Soft Drinks'),
+                            ('item_type_starchy_foods','🍚 Starchy Foods')
+                            ] %}
+                            {% for id, label in item_types %}
+                            <input type="checkbox" class="pill-checkbox" id="{{ id }}" name="{{ id }}">
+                            <label class="pill-label" for="{{ id }}">{{ label }}</label>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Item Identifier -->
+                        <div class="form-section-label mb-3">
+                            <i class="fas fa-barcode me-2"></i>Item Identifier Prefix
+                            <span
+                                style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;letter-spacing:0;text-transform:none;font-weight:400">—
+                                pick one</span>
+                        </div>
+                        <div class="pill-group mb-4" id="item-id-group">
+                            <input type="checkbox" class="pill-checkbox" id="item_identifier_fd"
+                                name="item_identifier_fd">
+                            <label class="pill-label" for="item_identifier_fd">🍽️ FD — Food</label>
+                            <input type="checkbox" class="pill-checkbox" id="item_identifier_nc"
+                                name="item_identifier_nc">
+                            <label class="pill-label" for="item_identifier_nc">🚫 NC — Non-Consumable</label>
+                        </div>
+
+                        <!-- Outlet Identifier -->
+                        <div class="form-section-label mb-3">
+                            <i class="fas fa-store-alt me-2"></i>Outlet Identifier
+                            <span
+                                style="font-size:0.7rem;color:var(--text-muted);margin-left:4px;letter-spacing:0;text-transform:none;font-weight:400">—
+                                optional</span>
+                        </div>
+                        <div class="pill-group mb-5" id="outlet-id-group">
+                            {% for code in
+                            ['OUT013','OUT017','OUT018','OUT019','OUT027','OUT035','OUT045','OUT046','OUT049'] %}
+                            <input type="checkbox" class="pill-checkbox" id="outlet_identifier_{{ code.lower() }}"
+                                name="outlet_identifier_{{ code.lower() }}">
+                            <label class="pill-label" for="outlet_identifier_{{ code.lower() }}">🏪 {{ code }}</label>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-flex gap-3 align-items-center">
+                            <button type="submit" class="btn-neo btn-neo-primary btn-neo-lg">
+                                <i class="fas fa-rocket"></i>Predict Sales
+                            </button>
+                            <button type="reset" class="btn-neo btn-neo-ghost"
+                                onclick="document.querySelectorAll('.pill-checkbox').forEach(c=>c.checked=false)">
+                                <i class="fas fa-rotate-left"></i>Reset
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
             </div>
         </div>
-    </div>
-</section>
 
-<!-- Loading Section -->
+        <!-- ══ RIGHT: Result + History ══ -->
+        <div class="col-lg-4">
+
+            <!-- Result Card -->
+            <div id="predictionResult" class="result-card mb-4">
+                <div class="result-label">Predicted Item Outlet Sales</div>
+                <div class="result-value" id="predictionValue">₹0.00</div>
+                <div id="rangeChart"></div>
+                <div class="mt-4">
+                    <button class="btn-neo btn-neo-ghost w-100"
+                        onclick="document.getElementById('predictionResult').style.display='none'">
+                        <i class="fas fa-xmark"></i>Dismiss
+                    </button>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div class="history-card" id="historyPanel" data-aos="fade-left">
+                <div class="history-header">
+                    <h6>
+                        <i class="fas fa-clock-rotate-left" style="color:var(--cyan)"></i>
+                        Recent Predictions
+                        <span class="tag tag-cyan ms-1" id="historyBadge">0</span>
+                    </h6>
+                    <button class="btn-neo btn-neo-ghost btn-neo-sm" onclick="clearHistory()">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+                <div class="history-body" id="historyList">
+                    <div class="history-empty">
+                        <i class="fas fa-clock-rotate-left"
+                            style="font-size:1.8rem;opacity:0.2;display:block;margin-bottom:8px"></i>
+                        No predictions yet
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="form-card mt-4" data-aos="fade-left" data-aos-delay="100">
+                <div class="form-card-body" style="padding:20px">
+                    <div class="form-section-label mb-3"><i class="fas fa-lightbulb me-2"></i>Tips</div>
+                    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+                        <li style="font-size:0.82rem;color:var(--text-dim);display:flex;gap:8px;align-items:flex-start">
+                            <span style="color:var(--cyan);flex-shrink:0">→</span>
+                            Visibility 0.02–0.30 is typical for most items
+                        </li>
+                        <li style="font-size:0.82rem;color:var(--text-dim);display:flex;gap:8px;align-items:flex-start">
+                            <span style="color:var(--cyan);flex-shrink:0">→</span>
+                            Higher MRP + Supermarket type = higher predicted sales
+                        </li>
+                        <li style="font-size:0.82rem;color:var(--text-dim);display:flex;gap:8px;align-items:flex-start">
+                            <span style="color:var(--cyan);flex-shrink:0">→</span>
+                            Selecting the correct Item Type improves accuracy
+                        </li>
+                        <li style="font-size:0.82rem;color:var(--text-dim);display:flex;gap:8px;align-items:flex-start">
+                            <span style="color:var(--cyan);flex-shrink:0">→</span>
+                            Outlet Age = current year minus establishment year
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
 <div id="loading" class="loading">
-    <div class="spinner"></div>
-    <h5>Processing your prediction...</h5>
-    <p>Our AI model is analyzing the data and generating accurate sales forecasts.</p>
+    <div class="neo-spinner"></div>
+    <h5>Running inference…</h5>
+    <p>XGBoost model is computing the prediction</p>
 </div>
 
-<!-- Prediction Result Section -->
-<div id="predictionResult" class="prediction-result" style="display: none;">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <h3><i class="fas fa-chart-line me-2"></i>Prediction Result</h3>
-                <div class="prediction-value" id="predictionValue"></div>
-                <p class="mb-4">This is the predicted sales value based on the provided information.</p>
-                <button class="btn btn-outline-primary" onclick="location.reload()">
-                    <i class="fas fa-redo me-2"></i>Make Another Prediction
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Information Section -->
-<section class="py-5" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-lightbulb"></i>
-                        </div>
-                        <h5>Tips for Better Predictions</h5>
-                        <ul class="list-unstyled text-start">
-                            <li><i class="fas fa-check text-success me-2"></i>Provide accurate item weights</li>
-                            <li><i class="fas fa-check text-success me-2"></i>Use realistic visibility values (0-1)</li>
-                            <li><i class="fas fa-check text-success me-2"></i>Select appropriate outlet details</li>
-                            <li><i class="fas fa-check text-success me-2"></i>Choose the correct item type</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-chart-bar"></i>
-                        </div>
-                        <h5>Model Accuracy</h5>
-                        <p>Our Lasso Regression model achieves 95% accuracy with comprehensive feature analysis including:</p>
-                        <ul class="list-unstyled text-start">
-                            <li><i class="fas fa-arrow-right text-primary me-2"></i>50+ features analyzed</li>
-                            <li><i class="fas fa-arrow-right text-primary me-2"></i>Real-time processing</li>
-                            <li><i class="fas fa-arrow-right text-primary me-2"></i>Advanced regularization</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <h5>Data Privacy</h5>
-                        <p>Your data is processed securely and never stored permanently. We use industry-standard security practices to protect your information.</p>
-                        <ul class="list-unstyled text-start">
-                            <li><i class="fas fa-lock text-success me-2"></i>Secure processing</li>
-                            <li><i class="fas fa-trash text-success me-2"></i>No data retention</li>
-                            <li><i class="fas fa-user-shield text-success me-2"></i>Privacy protected</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-{% endblock %} 
+{% endblock %}
